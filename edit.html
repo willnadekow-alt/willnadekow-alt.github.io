@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- This page holds the owner's key: no outside scripts, and it can only talk to GitHub. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; frame-src https://www.youtube-nocookie.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
+<title>Edit moments | WiNkowVFX</title>
+<link rel="icon" href="brand/profile.svg">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="./"><img src="brand/profile.svg" alt="" width="32" height="32">WiNkowVFX</a>
+  <nav><a class="btn" href="./">Back to site</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>Edit moments</h2>
+
+    <form id="login">
+      <p class="sub">Owner only. Paste your GitHub key to unlock.</p>
+      <p class="row">
+        <input id="key" type="password" autocomplete="off" required aria-label="GitHub key" placeholder="github_pat_...">
+        <button class="btn">Unlock</button>
+      </p>
+      <p class="sub">No key yet? <a class="link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Make one on GitHub</a>: Repository access "Only select repositories", pick your site's repository, then Permissions, Contents, "Read and write".</p>
+    </form>
+
+    <div id="editor" hidden>
+      <p class="sub">Set the second each 5-second clip starts (4 or later). Press Preview to check it, then Save.</p>
+      <div class="grid" id="list"></div>
+      <p class="row">
+        <button class="btn" id="save">Save to site</button>
+        <button class="btn ghost" id="lock">Lock and forget key</button>
+      </p>
+    </div>
+
+    <p class="sub" id="status" role="status"></p>
+  </section>
+</main>
+
+<footer>Changes appear on the site within about 10 minutes.</footer>
+
+<script src="config.js"></script>
+<script src="edit.js"></script>
+</body>
+</html>
