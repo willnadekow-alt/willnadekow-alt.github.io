@@ -21,21 +21,24 @@
     <a class="btn" href="https://www.youtube.com/@willnadekow" target="_blank" rel="noopener">YouTube</a>
   </nav>
 </header>
+
 <main>
   <section class="hero">
     <h1>Animation, built frame by frame.</h1>
     <div class="intro">
       <p>3D animation, visual effects and short films by WiNkowVFX, made in Blender.</p>
-      <button class="btn" id="hero-play">Play with sound</button>
     </div>
     <div class="screen" id="hero-screen"></div>
     <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <p class="sub" id="hero-title"></p>
   </section>
+
   <section id="work">
-    <h2>Selected work</h2>
-    <p class="sub">Hover or tap to preview. Open the full video for sound.</p>
+    <h2>Recent work</h2>
+    <p class="sub">Five-second highlights, newest first.</p>
     <div class="grid" id="grid"></div>
   </section>
+
   <section id="about" class="about">
     <h2>About</h2>
     <div>
@@ -47,6 +50,7 @@
       </dl>
     </div>
   </section>
+
   <section class="follow">
     <h2>Follow the next project</h2>
     <div class="actions">
@@ -55,11 +59,9 @@
     </div>
   </section>
 </main>
+
 <footer>Includes fan work. Third-party characters belong to their respective owners.</footer>
-<dialog id="player">
-  <button class="close" aria-label="Close video">Close</button>
-  <div class="frame"></div>
-</dialog>
+
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
