@@ -62,3 +62,5 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding-block:28px;font
   nav{gap:16px}
   nav a:not(.btn):not(.x-link){display:none}
 }
+.screen iframe{opacity:0}
+.screen iframe.front{opacity:1}
