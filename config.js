@@ -2,15 +2,18 @@
 const SITE = {
   xHandle: "WNadCMB", // no @. Set to "" to hide the X buttons.
 
-  // start/end = seconds of the preview loop. Full video plays from the beginning.
-  hero: { id: "6F2D8u7b7SY", start: 0, end: 13 },
-
+  // Newest first: the first clip is the big one at the top.
+  // start = the second the peak moment begins. Each snippet loops for `seconds`.
+  seconds: 5,
   clips: [
-    { id: "fVFXp3czXfU", title: "Collision of Kings", tag: "Short film", start: 70, end: 82 },
-    { id: "V14xxqmWSWs", title: "Monster from the Dark", tag: "Short film", start: 60, end: 72 },
-    { id: "3qKyOSN2M0o", title: "Emissive Study", tag: "Look development", start: 8, end: 18 },
-    { id: "RFH62nyqpBo", title: "Energy Beam", tag: "Visual effects", start: 18, end: 28 },
-    { id: "Do36Q-Y_mQc", title: "Minus One: Night", tag: "3D animation", start: 2, end: 10 },
-    { id: "ffGzi5jnr-c", title: "Water Emergence", tag: "Visual effects", start: 8, end: 18 }
+    { id: "V14xxqmWSWs", title: "Monster from the Dark", tag: "Short film", start: 45 },
+    { id: "fVFXp3czXfU", title: "Collision of Kings", tag: "Short film", start: 27 },
+    { id: "1HRs2dCilco", title: "アルティマ", tag: "3D animation", start: 17 },
+    { id: "ffGzi5jnr-c", title: "Rising from the Water", tag: "Visual effects", start: 8 },
+    { id: "RFH62nyqpBo", title: "Atomic Breath", tag: "Visual effects", start: 11 },
+    { id: "G3iWTf_PDUI", title: "Waking Up Is Tough", tag: "Character animation", start: 12 },
+    { id: "y857JztuxtA", title: "Godzilla Hong Kong", tag: "Film festival entry", start: 22 },
+    { id: "6F2D8u7b7SY", title: "Godzilla Minus One", tag: "3D animation", start: 6 },
+    { id: "Do36Q-Y_mQc", title: "Minus One: Night", tag: "3D animation", start: 6 }
   ]
 };
