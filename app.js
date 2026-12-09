@@ -5,85 +5,87 @@ const el = (tag, cls, text) => {
   if (text) n.textContent = text;
   return n;
 };
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function thumb(id, alt) {
+// A silent, looping 5-second snippet. The thumbnail covers it until it is really playing.
+const snippets = new Map(); // screen element -> { clip, player, visible }
+
+function thumb(id) {
   const img = el("img");
-  img.alt = alt;
-  img.loading = "lazy";
+  img.alt = "";
   img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
   // Older uploads have no maxres: YouTube answers with a 120px grey placeholder.
   img.onload = () => { if (img.naturalWidth <= 120) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
   return img;
 }
 
-function embed(id, params) {
-  const f = el("iframe");
-  f.src = `https://www.youtube-nocookie.com/embed/${id}?` + new URLSearchParams(params);
-  f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-  f.referrerPolicy = "strict-origin-when-cross-origin";
-  f.title = "YouTube video";
-  return f;
+function snippet(box, clip) {
+  box.setAttribute("role", "img");
+  box.setAttribute("aria-label", `${clip.title}, ${SITE.seconds} second preview`);
+  box.append(el("div"), thumb(clip.id));
+  snippets.set(box, { clip, visible: false });
 }
 
-// Muted loop of one segment. Reloading on a timer is the whole loop logic.
-function startPreview(box, clip) {
-  stopPreview(box);
-  const load = () => {
-    $("iframe", box)?.remove();
-    const f = embed(clip.id, { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, disablekb: 1, start: clip.start, end: clip.end });
-    f.tabIndex = -1;
-    box.append(f);
-  };
-  load();
-  box.timer = setInterval(load, (clip.end - clip.start + 1.5) * 1000);
-}
-function stopPreview(box) {
-  clearInterval(box.timer);
-  $("iframe", box)?.remove();
+// Only what is on screen loads and plays.
+const watcher = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    const s = snippets.get(target);
+    s.visible = isIntersecting;
+    if (!window.YT?.Player) continue;
+    if (!s.player) { if (isIntersecting) create(target, s); }
+    else if (s.player.playVideo) s.player[isIntersecting ? "playVideo" : "pauseVideo"]();
+  }
+}, { threshold: 0.25 });
+
+function create(box, s) {
+  const { id, start } = s.clip;
+  s.player = new YT.Player(box.firstElementChild, {
+    host: "https://www.youtube-nocookie.com",
+    videoId: id,
+    playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, disablekb: 1, start },
+    events: {
+      onReady: e => { e.target.mute(); if (s.visible) e.target.playVideo(); },
+      onStateChange: e => {
+        if (e.data === YT.PlayerState.PLAYING) box.classList.add("playing");
+        if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(start, true); e.target.playVideo(); }
+      }
+    }
+  });
 }
 
-const player = $("#player");
-function openVideo(id) {
-  document.querySelectorAll(".screen").forEach(stopPreview);
-  $(".frame", player).replaceChildren(embed(id, { autoplay: 1, rel: 0 }));
-  player.showModal();
-}
-$(".close", player).onclick = () => player.close();
-player.addEventListener("click", e => { if (e.target === player) player.close(); });
-player.addEventListener("close", () => {
-  $(".frame", player).replaceChildren();
-  if (!calm) startPreview(hero, SITE.hero);
-});
-
+const [newest, ...rest] = SITE.clips;
 const hero = $("#hero-screen");
-hero.append(thumb(SITE.hero.id, "Frame from a featured animation"));
-if (!calm) startPreview(hero, SITE.hero);
-$("#hero-play").onclick = () => openVideo(SITE.hero.id);
+snippet(hero, newest);
+$("#hero-title").textContent = `Latest: ${newest.title}`;
 
-for (const clip of SITE.clips) {
+for (const clip of rest) {
   const card = el("article", "card");
-  const screen = el("button", "screen");
-  screen.setAttribute("aria-label", `Preview ${clip.title}`);
-  screen.append(thumb(clip.id, ""));
-  const on = () => {
-    if (screen.querySelector("iframe")) return;
-    document.querySelectorAll(".card .screen").forEach(stopPreview);
-    startPreview(screen, clip);
-  };
-  screen.onpointerenter = e => { if (e.pointerType === "mouse") on(); };
-  screen.onclick = on;
-  card.onpointerleave = e => { if (e.pointerType === "mouse") stopPreview(screen); };
-
+  const screen = el("div", "screen");
+  snippet(screen, clip);
   const meta = el("div", "meta");
-  const text = el("div");
-  text.append(el("h3", "", clip.title), el("p", "", clip.tag));
-  const full = el("button", "link", "Full video");
-  full.onclick = () => openVideo(clip.id);
-  meta.append(text, full);
+  meta.append(el("h3", "", clip.title), el("p", "", clip.tag));
   card.append(screen, meta);
   $("#grid").append(card);
 }
+
+window.onYouTubeIframeAPIReady = () => {
+  snippets.forEach((s, box) => watcher.observe(box));
+  // Loop each snippet and move the playhead under the hero.
+  setInterval(() => {
+    snippets.forEach((s, box) => {
+      if (!s.visible || !s.player?.getCurrentTime) return;
+      // Browsers sometimes refuse the first autoplay: keep asking while it is on screen.
+      if ([-1, 2, 5].includes(s.player.getPlayerState?.()) && Date.now() > (s.retry || 0)) {
+        s.retry = Date.now() + 1500;
+        s.player.mute();
+        s.player.playVideo();
+      }
+      const t = s.player.getCurrentTime() - s.clip.start;
+      if (t >= SITE.seconds || t < -1) s.player.seekTo(s.clip.start, true);
+      if (box === hero) $(".track b").style.left = `${Math.max(0, Math.min(1, t / SITE.seconds)) * 100}%`;
+    });
+  }, 100);
+};
+document.head.append(Object.assign(el("script"), { src: "https://www.youtube.com/iframe_api" }));
 
 if (SITE.xHandle) {
   document.querySelectorAll(".x-link").forEach(a => {
