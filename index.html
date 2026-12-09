@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiNkowVFX | 3D animation and visual effects</title>
+<meta name="description" content="Selected 3D animation, visual effects and short films by WiNkowVFX.">
+<link rel="icon" href="brand/profile.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#"><img src="brand/profile.svg" alt="" width="32" height="32">WiNkowVFX</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a class="x-link" hidden target="_blank" rel="noopener">X</a>
+    <a class="btn" href="https://www.youtube.com/@willnadekow" target="_blank" rel="noopener">YouTube</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Animation, built frame by frame.</h1>
+    <div class="intro">
+      <p>3D animation, visual effects and short films by WiNkowVFX, made in Blender.</p>
+      <button class="btn" id="hero-play">Play with sound</button>
+    </div>
+    <div class="screen" id="hero-screen"></div>
+    <div class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+  </section>
+  <section id="work">
+    <h2>Selected work</h2>
+    <p class="sub">Hover or tap to preview. Open the full video for sound.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="about" class="about">
+    <h2>About</h2>
+    <div>
+      <p>WiNkowVFX is a 3D animator working in Blender on character animation, effects and short films, alongside Roblox development.</p>
+      <dl>
+        <div><dt>Animation</dt><dd>Character and creature performance, camera work</dd></div>
+        <div><dt>Visual effects</dt><dd>Energy, water and lighting effects</dd></div>
+        <div><dt>Short films</dt><dd>Multi-shot sequences with sound and titles</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="follow">
+    <h2>Follow the next project</h2>
+    <div class="actions">
+      <a class="btn" href="https://www.youtube.com/@willnadekow?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
+      <a class="btn ghost x-link" hidden target="_blank" rel="noopener">Follow on X</a>
+    </div>
+  </section>
+</main>
+<footer>Includes fan work. Third-party characters belong to their respective owners.</footer>
+<dialog id="player">
+  <button class="close" aria-label="Close video">Close</button>
+  <div class="frame"></div>
+</dialog>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
