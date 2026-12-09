@@ -64,3 +64,10 @@ footer{border-top:1px solid var(--line);color:var(--dim);padding-block:28px;font
 }
 .screen iframe{opacity:0}
 .screen iframe.front{opacity:1}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+input{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+input[type=number]{width:90px}
+#key{flex:1;min-width:220px}
+button.btn:disabled{opacity:.5}
+.link{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent)}
+#editor h3{margin-top:12px}
