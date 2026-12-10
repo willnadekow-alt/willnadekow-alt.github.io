@@ -12,10 +12,17 @@ async function github(path, options = {}) {
     ...options,
     headers: { Authorization: `Bearer ${localStorage.getItem(STORE)}`, Accept: "application/vnd.github+json" }
   });
-  if (!res.ok) throw new Error(res.status === 401 || res.status === 403 || res.status === 404
-    ? "GitHub rejected that key. Check it has Contents: Read and write on this site."
-    : `GitHub error ${res.status}. Try again.`);
-  return res.json();
+  if (res.ok) return res.json();
+  const { message = "" } = await res.json().catch(() => ({}));
+  throw new Error(`${explain(res.status, options.method)} (GitHub said: ${res.status} ${message})`);
+}
+
+function explain(status, method) {
+  if (status === 401) return "GitHub does not recognise that key. Copy the whole key again, or make a new one.";
+  if (status === 409) return "The file changed while saving. Press Save again.";
+  if (status !== 403 && status !== 404) return "GitHub had a problem. Try again.";
+  const fix = `On GitHub, edit your key: Repository access "Only select repositories" with ${REPO.split("/")[1]}, then Permissions, add Contents, "Read and write".`;
+  return method === "PUT" ? `Your key can read the site but cannot save to it. ${fix} Then press Save again.` : `Your key cannot open this site. ${fix}`;
 }
 
 // The saved config.js, straight from the repository (the published copy can lag behind).
